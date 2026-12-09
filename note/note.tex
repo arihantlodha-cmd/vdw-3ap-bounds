@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{New lower bounds for the van der Waerden numbers $W(13,3)$, $W(14,3)$ and $W(15,3)$}
+\author{Arihant Lodha}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit colourings showing $W(13,3) > 2396$, $W(14,3) > 2716$ and $W(15,3) > 2910$, improving the
+bounds $2389$, $2461$ and $2776$ of Rold\'an-Pensado, Raggi and Garibay. The colourings for $14$ and $15$ colours are
+periodic and are given by a $14\times 9$ and a $15\times 7$ table of colours. They were found by an exact SAT
+search inside a family of product colourings with an added translation symmetry. Every certificate is checked by
+brute force and by a proof in Lean~4 in which the kernel evaluates the check.
+\end{abstract}
+
+\section{Introduction}
+The van der Waerden number $W(r,3)$ is the least $N$ such that every colouring of $\{1,\dots,N\}$ with $r$ colours
+contains a monochromatic three-term arithmetic progression. Exact values are known only for $r\le 4$, and lower bounds
+for larger $r$ come from explicit colourings. Rold\'an-Pensado, Raggi and Garibay~\cite{RRG} recently gave the bounds
+$W(13,3)>2389$, $W(14,3)>2461$, $W(15,3)>2776$, $W(16,3)>3237$ and $W(17,3)>3602$, and recorded Heule's conjecture
+$W(r,3)\ge r^3$ as an open problem. Heule's lower bound for $W(12,3)$~\cite{H17,Hcert} comes from a periodic $12$-colouring
+of $\mathbb{Z}_{1164}$.
+
+\begin{theorem}
+$W(13,3) > 2396$, $W(14,3) > 2716$ and $W(15,3) > 2910$.
+\end{theorem}
+
+\section{The periodic construction}
+A colouring $c$ of $\mathbb{Z}_P$ with no monochromatic three-term progression modulo $P$ and, when $P$ is even, with
+$c(x)\ne c(x+P/2)$ for all $x$, gives a colouring of $\{1,\dots,2P\}$ with no monochromatic progression when read
+periodically, so $W(r,3)>2P$. (Our certificates are in any case checked directly on $\{1,\dots,2P\}$.)
+
+Let $p=97$, let $g=5$, a primitive root modulo $97$, and let $s$ divide $96$. For $y\in\mathbb{Z}_{97}$ put
+$\chi(0)=0$ and $\chi(y)=1+(\log_g y \bmod s)$ for $y\neq0$, so $\chi$ records the coset of the subgroup of
+index $s$ in $\mathbb{Z}_{97}^{*}$. For $m$ coprime to $97$ and a table $\pi:\mathbb{Z}_m\times\{0,\dots,s\}\to\{0,\dots,r-1\}$
+we colour $\mathbb{Z}_{97m}$ by
+\[ c(x) = \pi\bigl[x \bmod m\bigr]\bigl[\chi(x \bmod 97)\bigr]. \]
+Kim~\cite{Kim} uses product colourings of this kind, and Heule's $12$-colouring of $\mathbb{Z}_{1164}$ has this shape with
+$m=12$, $s=8$.
+
+\paragraph{Translation symmetry.} We further require
+\[ \pi[a+t][j] = \sigma\bigl(\pi[a][j]\bigr) \qquad (a\in\mathbb{Z}_m,\ 0\le j\le s) \]
+for a divisor $t$ of $m$ and a permutation $\sigma$ of the colours made of disjoint cycles of length $m/\gcd(m,t)$
+(and possibly fixed points). Only $\gcd(m,t)$ rows of $\pi$ are then free. The condition that $c$ has no monochromatic
+progression becomes a SAT instance in the free entries. For $m=14$, $r=14$ the unrestricted instance was not solved
+within $3\cdot10^7$ conflicts by CaDiCaL, while the symmetric instance with $t=2$ is solved in seconds. With
+$m=r=12$, $s=8$ and $t\in\{3,4,6\}$ the same search recovers colourings of $\mathbb{Z}_{1164}$ of Heule's type.
+
+\subsection*{$W(14,3)>2716$}
+$m=14$, $s=8$, $t=2$, $\sigma$ a product of two $7$-cycles, $P=1358$. Entry $(a,j)$ is $\pi[a][j]$.
+\begin{center}\small
+\begin{tabular}{c|ccccccccc}
+$a \backslash j$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\ \hline
+$0$ & 2 & 0 & 10 & 4 & 8 & 1 & 13 & 3 & 12 \\
+$1$ & 13 & 5 & 10 & 0 & 9 & 4 & 7 & 1 & 12 \\
+$2$ & 3 & 1 & 11 & 5 & 9 & 2 & 7 & 4 & 13 \\
+$3$ & 7 & 6 & 11 & 1 & 10 & 5 & 8 & 2 & 13 \\
+$4$ & 4 & 2 & 12 & 6 & 10 & 3 & 8 & 5 & 7 \\
+$5$ & 8 & 0 & 12 & 2 & 11 & 6 & 9 & 3 & 7 \\
+$6$ & 5 & 3 & 13 & 0 & 11 & 4 & 9 & 6 & 8 \\
+$7$ & 9 & 1 & 13 & 3 & 12 & 0 & 10 & 4 & 8 \\
+$8$ & 6 & 4 & 7 & 1 & 12 & 5 & 10 & 0 & 9 \\
+$9$ & 10 & 2 & 7 & 4 & 13 & 1 & 11 & 5 & 9 \\
+$10$ & 0 & 5 & 8 & 2 & 13 & 6 & 11 & 1 & 10 \\
+$11$ & 11 & 3 & 8 & 5 & 7 & 2 & 12 & 6 & 10 \\
+$12$ & 1 & 6 & 9 & 3 & 7 & 0 & 12 & 2 & 11 \\
+$13$ & 12 & 4 & 9 & 6 & 8 & 3 & 13 & 0 & 11 \\
+\end{tabular}
+\end{center}
+Each of the $14$ colour classes of $\{1,\dots,2716\}$ has exactly $194$ elements.
+
+\subsection*{$W(15,3)>2910$}
+$m=15$, $s=6$, $t=3$, $\sigma$ a product of three $5$-cycles, $P=1455$.
+\begin{center}\small
+\begin{tabular}{c|ccccccc}
+$a \backslash j$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\ \hline
+$0$ & 1 & 0 & 13 & 9 & 4 & 10 & 5 \\
+$1$ & 0 & 11 & 12 & 4 & 2 & 9 & 6 \\
+$2$ & 0 & 3 & 6 & 9 & 13 & 12 & 1 \\
+$3$ & 2 & 1 & 14 & 5 & 0 & 11 & 6 \\
+$4$ & 1 & 12 & 13 & 0 & 3 & 5 & 7 \\
+$5$ & 1 & 4 & 7 & 5 & 14 & 13 & 2 \\
+$6$ & 3 & 2 & 10 & 6 & 1 & 12 & 7 \\
+$7$ & 2 & 13 & 14 & 1 & 4 & 6 & 8 \\
+$8$ & 2 & 0 & 8 & 6 & 10 & 14 & 3 \\
+$9$ & 4 & 3 & 11 & 7 & 2 & 13 & 8 \\
+$10$ & 3 & 14 & 10 & 2 & 0 & 7 & 9 \\
+$11$ & 3 & 1 & 9 & 7 & 11 & 10 & 4 \\
+$12$ & 0 & 4 & 12 & 8 & 3 & 14 & 9 \\
+$13$ & 4 & 10 & 11 & 3 & 1 & 8 & 5 \\
+$14$ & 4 & 2 & 5 & 8 & 12 & 11 & 0 \\
+\end{tabular}
+\end{center}
+
+\subsection*{$W(13,3)>2396$}
+This colouring is not periodic. It was obtained from a $12$-colour colouring of the above type by adding a
+colour and extending the interval one point at a time at both ends, repairing conflicts after each step with a
+tabu search over single-point colour changes (in the style of Tabucol). It is given as an explicit list in the data.
+
+\section{Verification}
+\begin{enumerate}
+\item \emph{Direct check.} For each certificate every progression $(x,x+d,x+2d)$ in $\{1,\dots,N\}$ is tested;
+none is monochromatic (\texttt{verify.py}, standard library only, which also rebuilds the two periodic colourings
+from the tables above).
+\item \emph{Lean.} In Lean~4 (v4.36.0, no Mathlib) we define \texttt{ValidColoring N r c} and prove a soundness
+theorem: if a Boolean checker accepts a list of colour classes (each stored with a bitmask) then a valid colouring
+exists. Each certificate's check is evaluated by the kernel with \texttt{decide +kernel} (no \texttt{native\_decide}).
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Each check
+takes between $30$ and $75$ seconds on a laptop.
+\end{enumerate}
+
+\section{Remarks}
+Searching the symmetric family over $P=mp$ with $m\le30$ gave nothing better for $13$ or $14$ colours, though some
+instances were left undecided at the conflict budget used. Heule's conjecture for $r=14$, $W(14,3)\ge 2744$,
+remains open; the bound here is $28$ short of it.
+
+\paragraph{Data.} Certificates, Lean files and search code: \url{https://github.com/arihantlodha-cmd/vdw-3ap-bounds}.
+
+\paragraph{Acknowledgements.} The search code and Lean proofs were developed with the assistance of an AI coding tool.
+
+\begin{thebibliography}{9}
+\bibitem{RRG} E.~Rold\'an-Pensado, M.~Raggi and T.~Garibay, Bounds for Sidon--Ramsey and van der Waerden numbers,
+arXiv:2611.41715, 2026.
+\bibitem{H17} M.~J.~H.~Heule, Avoiding triples in arithmetic progression, \emph{J.\ Comb.} 8(3) (2017) 391--422.
+\bibitem{Hcert} M.~J.~H.~Heule, Certificates for van der Waerden numbers, \url{https://github.com/marijnheule/vdWaerden}.
+\bibitem{Kim} S.~Kim, Polychromatic blocks and explicit lower bounds for multicolour van der Waerden numbers,
+arXiv:2610.32000, 2026.
+\end{thebibliography}
+\end{document}

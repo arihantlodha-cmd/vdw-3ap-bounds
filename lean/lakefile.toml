@@ -1,0 +1,6 @@
+name = "vdw"
+version = "0.1.0"
+defaultTargets = ["Vdw"]
+
+[[lean_lib]]
+name = "Vdw"
