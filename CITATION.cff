@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite them as below."
+title: "New lower bounds for the van der Waerden numbers W(r,3), 13 ≤ r ≤ 17"
+authors:
+  - family-names: Lodha
+    given-names: Arihant
+type: dataset
+repository-code: "https://github.com/arihantlodha-cmd/vdw-3ap-bounds"
+keywords: [van der Waerden numbers, Ramsey theory, Lean, SAT]
+license: MIT
+date-released: 2026-12-10
