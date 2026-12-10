@@ -1,0 +1,239 @@
+\documentclass[12pt]{article}
+\usepackage[amsmath]{e-jc}
+
+\dateline{TBD}{TBD}{TBD}
+\MSC{05D10, 11B25}
+\Copyright{The author. Released under the CC BY license (International 4.0).}
+
+\title{New lower bounds for the van der Waerden numbers\\ $W(r,3)$ with $13\le r\le 17$}
+\author{Arihant Lodha}
+\authortext{}{Tokyo, Japan (\email{EMAIL}).}
+
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The van der Waerden number $W(r,3)$ is the least $N$ such that every $r$-colouring of $\{1,\dots,N\}$ contains a
+monochromatic three-term arithmetic progression. We show that $W(13,3)>2396$, $W(14,3)>2716$, $W(15,3)>4090$,
+$W(16,3)>4137$ and $W(17,3)>4271$, improving the previous lower bounds $2389$, $2461$, $2776$, $3237$ and $3620$.
+In particular $W(15,3)>15^3$ and $W(16,3)>16^3$, so Heule's conjecture $W(r,3)\ge r^3$ holds for $r=15$ and $r=16$.
+The $15$-colouring is periodic with period $2045=5\cdot 409$ and is described by a $5\times 13$ table: the colour of
+$x$ depends only on $x \bmod 5$ and on the coset of $x \bmod 409$ modulo the subgroup of index $12$ in
+$\mathbb{Z}_{409}^{*}$. The periodic colourings were found by a SAT search over product colourings whose palette tables
+are invariant under a translation combined with a permutation of the colours; the others were obtained by extending
+periodic colourings with new colours by local search. All certificates are verified by exhaustive checking and by
+formal proofs in the Lean~4 theorem prover.
+\end{abstract}
+
+\section{Introduction}
+
+For positive integers $r$ and $k$, the van der Waerden number $W(r,k)$ is the least $N$ such that every colouring
+of $[N]=\{1,\dots,N\}$ with $r$ colours contains a monochromatic $k$-term arithmetic progression. Exact values are
+known only in a handful of cases; for $k=3$ they are $W(2,3)=9$, $W(3,3)=27$ and $W(4,3)=76$~\cite{BO}.
+For more colours, lower bounds come from explicit colourings: a colouring of $[N]$ with no monochromatic
+progression shows $W(r,k)>N$.
+
+Heule~\cite{H17} constructed colourings for several numbers of colours and $k=3$, among them a periodic
+$12$-colouring of $\mathbb{Z}_{1164}$, and conjectured that $W(r,3)\ge r^3$ for all $r\ge2$
+\cite[Conjecture~3]{H17}. Kim~\cite{Kim} introduced product constructions from polychromatic blocks.
+Rold\'an-Pensado, Raggi and Garibay~\cite{RRG} recently gave the first published colourings for $13\le r\le17$,
+proving $W(13,3)>2389$, $W(14,3)>2461$, $W(15,3)>2776$, $W(16,3)>3237$ and $W(17,3)>3602$; shortly before, Mouhib~\cite{Mouhib} had shown $W(17,3)>3620$ by extending and repairing one of Heule's cyclic colourings. Rold\'an-Pensado, Raggi and Garibay observed that their
+colourings exceed $r^3$ for $r=13$ but not for $14\le r\le 17$, and asked whether colourings of $[r^3]$ exist for
+these $r$ \cite[Open Problem~5]{RRG}.
+
+\begin{theorem}\label{thm:main}
+$W(13,3)>2396$, $W(14,3)>2716$, $W(15,3)>4090$, $W(16,3)>4137$ and $W(17,3)>4271$.
+\end{theorem}
+
+Since $15^3=3375$ and $16^3=4096$, Theorem~\ref{thm:main} answers Open Problem~5 of~\cite{RRG} affirmatively for
+$r=15$ and $r=16$. The cases $r=14$ (where $14^3=2744$) and $r=17$ ($17^3=4913$) remain open.
+
+The colourings are given in Section~\ref{sec:results} and in full in the accompanying data~\cite{data}.
+Section~\ref{sec:construction} describes the family of periodic colourings we search, Section~\ref{sec:search} the
+search, and Section~\ref{sec:verification} the verification, which includes a formal proof in Lean~4 for each bound.
+
+\section{Periodic product colourings}\label{sec:construction}
+
+\subsection{From $\mathbb{Z}_P$ to an interval}
+
+For a colouring $c$ of $\mathbb{Z}_P$, a \emph{progression modulo $P$} is a triple $(x,x+d,x+2d)$ of residues with
+$d\not\equiv 0 \pmod P$; the three residues need not be distinct.
+
+\begin{lemma}\label{lem:periodic}
+Let $c:\mathbb{Z}_P\to\{0,\dots,r-1\}$ have no monochromatic progression modulo $P$. Then the colouring
+$n\mapsto c(n \bmod P)$ of $[2P]$ has no monochromatic three-term progression, so $W(r,3)>2P$.
+\end{lemma}
+
+\begin{proof}
+A progression $n,n+D,n+2D$ in $[2P]$ with $D\ge1$ satisfies $2D\le 2P-1$, so $1\le D\le P-1$ and
+$D\not\equiv0\pmod P$. Its residues form a progression modulo $P$, which by assumption is not monochromatic.
+\end{proof}
+
+When $P$ is even, the condition includes $d=P/2$, for which the progression is $(x,x+P/2,x)$; so $c(x)\ne c(x+P/2)$
+for all $x$. The same argument shows that a colouring of $\mathbb{Z}_P$ with no monochromatic $k$-term progression
+modulo $P$ gives $W(r,k)>(k-1)P$.
+
+\subsection{Products}
+
+Let $P=mp$ with $p$ prime and $\gcd(m,p)=1$, so that $\mathbb{Z}_P\cong\mathbb{Z}_m\times\mathbb{Z}_p$. Fix a primitive
+root $g$ modulo $p$ and a divisor $s$ of $p-1$, and define $\chi:\mathbb{Z}_p\to\{0,1,\dots,s\}$ by $\chi(0)=0$ and
+$\chi(g^e)=1+(e\bmod s)$. Thus $\chi$ is constant on the cosets of the subgroup $H$ of index $s$ in $\mathbb{Z}_p^*$, and
+records which coset an element lies in. For a \emph{palette table} $\pi:\mathbb{Z}_m\times\{0,\dots,s\}\to\{0,\dots,r-1\}$
+define
+\begin{equation}\label{eq:product}
+c(x)=\pi\bigl[x\bmod m\bigr]\bigl[\chi(x\bmod p)\bigr].
+\end{equation}
+A progression modulo $P$ corresponds to a pair of progressions $(a,a+d_1,a+2d_1)$ in $\mathbb{Z}_m$ and
+$(b,b+d_2,b+2d_2)$ in $\mathbb{Z}_p$ with $(d_1,d_2)\ne(0,0)$, and it is monochromatic exactly when $\pi$ takes the same
+value on the \emph{cells} $(a+id_1,\chi(b+id_2))$, $i=0,1,2$. Hence $c$ has no monochromatic progression modulo $P$ if and
+only if $\pi$ is not constant on any of the cell sets
+\[
+S(a,d_1,b,d_2)=\{(a+id_1,\ \chi(b+id_2)) : i=0,1,2\},\qquad (d_1,d_2)\ne(0,0).
+\]
+This is a finite set system on the $m(s+1)$ cells, so finding $\pi$ is a hypergraph colouring problem. It is small:
+multiplying $(b,d_2)$ by $h\in H$ does not change the pattern $(\chi(b+id_2))_i$, so for $d_2\neq0$ it suffices to take
+$d_2$ among the $s$ coset representatives $g^0,\dots,g^{s-1}$.
+
+\subsection{Translation symmetry}
+
+Even so, for $m\approx r$ the colouring problem for $\pi$ can be hard: for $m=r=14$, $p=97$, $s=8$ the instance was not
+solved by CaDiCaL~\cite{cadical} within $3\cdot10^7$ conflicts. We therefore restrict to tables with a symmetry.
+Let $t$ divide $m$, let $o=m/\gcd(m,t)$ be the order of $t$ in $\mathbb{Z}_m$, and let $\sigma$ be a permutation of the
+colours with $\sigma^o=\mathrm{id}$. We require
+\begin{equation}\label{eq:symmetry}
+\pi[a+t][j]=\sigma\bigl(\pi[a][j]\bigr)\qquad\text{for all }a\in\mathbb{Z}_m,\ 0\le j\le s.
+\end{equation}
+Since $o\,t\equiv0\pmod m$, a table satisfying \eqref{eq:symmetry} is determined by its rows $a=0,\dots,\gcd(m,t)-1$, and
+any choice of these rows extends consistently because $\sigma^o=\mathrm{id}$. We take $\sigma$ to be a product of disjoint
+cycles of length $o$ (or a divisor of $o$), fixing the remaining colours. Substituting \eqref{eq:symmetry} into the
+constraints gives a SAT instance in the $\gcd(m,t)(s+1)$ free cells. With $t=2$ and $\sigma$ a product of two $7$-cycles,
+the $m=r=14$ instance above is solved in seconds. With $m=r=12$, $p=97$, $s=8$ and $t\in\{3,4,6\}$ the search recovers
+colourings of $\mathbb{Z}_{1164}$ of the same form as Heule's.
+
+\section{The colourings}\label{sec:results}
+
+\subsection*{$W(15,3)>4090$}
+Take $p=409$, $g=21$, $m=5$, $s=12$, $t=1$ and $\sigma=(0\,1\,2\,3\,4)(5\,6\,7\,8\,9)(10\,11\,12\,13\,14)$, so $P=2045$.
+The table $\pi$ is
+\begin{center}\small
+\begin{tabular}{c|ccccccccccccc}
+$a\backslash j$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ \\ \hline
+$0$ & 14 & 0 & 5 & 12 & 2 & 6 & 10 & 1 & 8 & 11 & 4 & 7 & 13 \\
+$1$ & 10 & 1 & 6 & 13 & 3 & 7 & 11 & 2 & 9 & 12 & 0 & 8 & 14 \\
+$2$ & 11 & 2 & 7 & 14 & 4 & 8 & 12 & 3 & 5 & 13 & 1 & 9 & 10 \\
+$3$ & 12 & 3 & 8 & 10 & 0 & 9 & 13 & 4 & 6 & 14 & 2 & 5 & 11 \\
+$4$ & 13 & 4 & 9 & 11 & 1 & 5 & 14 & 0 & 7 & 10 & 3 & 6 & 12 \\
+\end{tabular}
+\end{center}
+Each row is obtained from the previous one by applying $\sigma$, and only the first row is free. The colour classes in
+$[4090]$ have $272$ or $274$ elements. By Lemma~\ref{lem:periodic}, $W(15,3)>4090$. This colouring was found by a search
+in which $17$ colours were allowed; the solution uses $15$.
+
+\subsection*{$W(14,3)>2716$}
+Take $p=97$, $g=5$, $m=14$, $s=8$, $t=2$ and $\sigma$ a product of two $7$-cycles, so $P=1358$:
+\begin{center}\small
+\begin{tabular}{c|ccccccccc}
+$a\backslash j$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\ \hline
+$0$ & 2 & 0 & 10 & 4 & 8 & 1 & 13 & 3 & 12 \\
+$1$ & 13 & 5 & 10 & 0 & 9 & 4 & 7 & 1 & 12 \\
+$2$ & 3 & 1 & 11 & 5 & 9 & 2 & 7 & 4 & 13 \\
+$3$ & 7 & 6 & 11 & 1 & 10 & 5 & 8 & 2 & 13 \\
+$4$ & 4 & 2 & 12 & 6 & 10 & 3 & 8 & 5 & 7 \\
+$5$ & 8 & 0 & 12 & 2 & 11 & 6 & 9 & 3 & 7 \\
+$6$ & 5 & 3 & 13 & 0 & 11 & 4 & 9 & 6 & 8 \\
+$7$ & 9 & 1 & 13 & 3 & 12 & 0 & 10 & 4 & 8 \\
+$8$ & 6 & 4 & 7 & 1 & 12 & 5 & 10 & 0 & 9 \\
+$9$ & 10 & 2 & 7 & 4 & 13 & 1 & 11 & 5 & 9 \\
+$10$ & 0 & 5 & 8 & 2 & 13 & 6 & 11 & 1 & 10 \\
+$11$ & 11 & 3 & 8 & 5 & 7 & 2 & 12 & 6 & 10 \\
+$12$ & 1 & 6 & 9 & 3 & 7 & 0 & 12 & 2 & 11 \\
+$13$ & 12 & 4 & 9 & 6 & 8 & 3 & 13 & 0 & 11 \\
+\end{tabular}
+\end{center}
+Each of the $14$ colour classes of $[2716]$ has exactly $194$ elements.
+
+\subsection*{$W(13,3)>2396$, $W(16,3)>4137$ and $W(17,3)>4271$}
+These colourings are not periodic. Each is obtained from a periodic colouring with fewer colours by adding one or two
+new colours and extending the interval one point at a time, alternately at the two ends. After each extension, conflicts
+(monochromatic progressions) are removed by a tabu search over single-point recolourings in the style of
+Tabucol~\cite{tabucol}. For $r=16$ and $r=17$ the starting colouring is the $15$-colouring of $[4090]$ above; for $r=13$ it
+is a $12$-colouring of $[2328]$ of the form \eqref{eq:product} with $m=12$, $p=97$. The new colours are used sparsely,
+so the resulting colourings are close to periodic. They are listed in full in~\cite{data}.
+
+\section{Searches}\label{sec:search}
+
+Table~\ref{tab:sweeps} summarises the systematic searches over the family of Section~\ref{sec:construction}. For each $r$
+and each $P=mp$ in the stated range with $m\le 12$ (or $m\le30$ where noted), we tried every divisor $s$ of $p-1$ with
+$3\le s<r$ and every $t\mid m$ with $2\le o\le r$, with $\sigma$ a product of $\lfloor r/o\rfloor$ disjoint $o$-cycles.
+Each SAT instance was given $10^6$ conflicts; ``undecided'' instances reached this limit. ``Impossible'' means that the
+instance is unsatisfiable, or that $\chi$ itself is constant on some progression (so no table works).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrrl}
+$r$ & range of $P$ & instances & solved & undecided & outcome\\\hline
+13 & 1199--1398 ($m\le30$) & 588 & 0 & 28 & no improvement\\
+13 & 1402--2045 & 1063 & 0 & 2 & no improvement\\
+14 & 1374--2045 & 1153 & 0 & 12 & no colouring of $[2744]$ found\\
+15 & 2049--2696 & 1163 & 0 & 18 & no improvement on $4090$\\
+16 & 2049--2696 & 1215 & 0 & 46 & no periodic colouring beyond $4090$\\
+17 & 1803--2098 ($m\le30$) & 1040 & 1 & 132 & $P=2045$, uses $15$ colours\\
+\end{tabular}
+\caption{Systematic searches over the symmetric product family for $k=3$.}\label{tab:sweeps}
+\end{table}
+
+The undecided instances for $r=14,15,16$ were rerun with $10^7$ conflicts; none was solved. For $5\le r\le 9$ colours,
+searches over $P$ just above the known bounds (up to about twice them) found no colouring of this form improving the
+bounds in~\cite{H17,RRG}. We also ran the analogous search for longer progressions, using the $k$-term version of
+Lemma~\ref{lem:periodic}: for $W(4,4)$ ($P\in[353,797]$), $W(5,4)$ ($P\in[753,1597]$), $W(6,4)$ ($P\in[3261,4299]$) and
+$W(3,5)$ ($P\in[545,1299]$), every instance was unsatisfiable except two undecided ones, so this family does not improve
+Rabung's bounds for $k=4$~\cite{Rabung} or Heule's bound for $W(3,5)$ in these ranges.
+
+\section{Verification}\label{sec:verification}
+
+Each certificate is an explicit colouring of $[N]$. We verified each one in three independent ways.
+
+\begin{enumerate}
+\item A direct check of all $\sum_{D\ge1}(N-2D)$ progressions in $[N]$, written separately in Python and in C.
+\item For the periodic colourings, a reconstruction of the colouring from the table $\pi$ and the formula
+\eqref{eq:product}, compared with the certificate.
+\item A formal proof in Lean~4~\cite{lean} (version 4.36, without Mathlib). We define the proposition
+\texttt{ValidColoring N r c}, stating that $c$ takes values below $r$ on $[N]$ and that no progression
+$(x,x+d,x+2d)$ with $1\le x$, $1\le d$, $x+2d\le N$ is monochromatic, and prove a soundness theorem: if a Boolean
+checker accepts a list of colour classes, each stored together with its bitmask, then a valid colouring exists. The checker
+is then evaluated by the Lean kernel (\texttt{decide +kernel}, not \texttt{native\_decide}). For $N\ge4090$ the check is
+split into one kernel evaluation per colour class and one for coverage of $[N]$. Each proof takes about one minute, and
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{enumerate}
+
+\section{Remarks}
+
+The most striking feature of the results is that the best colouring has a small first factor $m=5$ and a large prime
+$p=409$, whereas Heule's colouring has $m=12\approx r$ and $p=97$. Our earlier searches with $m\approx r$ found only
+$W(15,3)>2910$ (with $m=15$, $p=97$). It would be interesting to understand why the regime of small $m$ is so much
+better, and whether similar colourings exist for $r=14$ with period at least $1372$, which would give $W(14,3)>14^3$.
+
+\paragraph{Acknowledgements.} The search programs and the Lean formalisation were developed with the assistance of an
+AI coding tool. All results were checked by the author as described in Section~\ref{sec:verification}.
+
+\begin{thebibliography}{99}
+\bibitem{BO} M.~D.~Beeler and P.~E.~O'Neil, Some new van der Waerden numbers, \emph{Discrete Math.} 28 (1979) 135--146.
+\bibitem{cadical} A.~Biere, K.~Fazekas, M.~Fleury and M.~Heisinger, CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling
+entering the SAT Competition 2020, in \emph{Proc.\ SAT Competition 2020}, 51--53.
+\bibitem{H17} M.~J.~H.~Heule, Avoiding triples in arithmetic progression, \emph{J.\ Comb.} 8(3) (2017) 391--422.
+\bibitem{tabucol} A.~Hertz and D.~de~Werra, Using tabu search techniques for graph coloring, \emph{Computing} 39 (1987) 345--351.
+\bibitem{Kim} S.~Kim, Polychromatic blocks and explicit lower bounds for multicolour van der Waerden numbers,
+arXiv:2610.32000, 2026.
+\bibitem{Mouhib} Y.~Mouhib, More lower bounds for Hales--Jewett and van der Waerden numbers, arXiv:2611.22205, 2026.
+\bibitem{data} A.~Lodha, New lower bounds for the van der Waerden numbers $W(r,3)$, $13\le r\le 17$ (certificates,
+Lean proofs and code), Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25031144}{doi:10.5281/zenodo.25031144}.
+\bibitem{lean} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in \emph{CADE-28},
+LNCS 12699 (2021) 625--635.
+\bibitem{Rabung} J.~R.~Rabung, Some progression-free partitions constructed using Folkman's method,
+\emph{Canad.\ Math.\ Bull.} 22 (1979) 87--91, \href{https://doi.org/10.4153/CMB-1979-012-1}{doi:10.4153/CMB-1979-012-1}.
+\bibitem{RRG} E.~Rold\'an-Pensado, M.~Raggi and T.~Garibay, Bounds for Sidon--Ramsey and van der Waerden numbers,
+arXiv:2611.41715, 2026.
+\end{thebibliography}
+
+\end{document}

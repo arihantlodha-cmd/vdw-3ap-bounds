@@ -12,12 +12,13 @@ Explicit colourings proving
 | 14 | W(14,3) > 2461 | **W(14,3) > 2716** | `certificates/W_14_3_2716.txt` |
 | 15 | W(15,3) > 2776 | **W(15,3) > 4090** | `certificates/W_15_3_4090.txt` |
 | 16 | W(16,3) > 3237 | **W(16,3) > 4137** | `certificates/W_16_3_4137.txt` |
-| 17 | W(17,3) > 3602 | **W(17,3) > 4271** | `certificates/W_17_3_4271.txt` |
+| 17 | W(17,3) > 3620 | **W(17,3) > 4271** | `certificates/W_17_3_4271.txt` |
 
 The r = 15 and r = 16 bounds exceed 15³ = 3375 and 16³ = 4096, so they confirm Heule's conjecture W(r,3) ≥ r³ for r = 15 and r = 16
 (listed as open in arXiv:2611.41715, Open Problem 5).
 
-Previous bounds: Roldán-Pensado, Raggi and Garibay, *Bounds for Sidon–Ramsey and van der Waerden numbers*, arXiv:2611.41715 (2026).
+Previous bounds: Roldán-Pensado, Raggi and Garibay, *Bounds for Sidon–Ramsey and van der Waerden numbers*, arXiv:2611.41715 (2026),
+except W(17,3) > 3620, due to Y. Mouhib, *More lower bounds for Hales–Jewett and van der Waerden numbers*, arXiv:2611.22205 (2026).
 
 W(r,3) is the least N such that every r-colouring of {1,…,N} has a monochromatic 3-term arithmetic progression.
 A certificate for W(r,3) > N is an r-colouring of {1,…,N} with none.

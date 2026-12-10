@@ -10,7 +10,7 @@
 \maketitle
 \begin{abstract}
 We give explicit colourings showing $W(13,3) > 2396$, $W(14,3) > 2716$ and $W(15,3) > 4090$, $W(16,3)>4137$ and $W(17,3)>4271$, improving the
-bounds $2389$, $2461$, $2776$, $3237$ and $3602$ of Rold\'an-Pensado, Raggi and Garibay. The bounds for $15$ and $16$ colours exceed $15^3$ and $16^3$, confirming Heule's conjecture $W(r,3)\ge r^3$ for $r=15$ and $r=16$. The colourings for $14$ and $15$ colours are
+bounds $2389$, $2461$, $2776$ and $3237$ of Rold\'an-Pensado, Raggi and Garibay and the bound $3620$ of Mouhib. The bounds for $15$ and $16$ colours exceed $15^3$ and $16^3$, confirming Heule's conjecture $W(r,3)\ge r^3$ for $r=15$ and $r=16$. The colourings for $14$ and $15$ colours are
 periodic and are given by a $14\times 9$ and a $5\times 13$ table of colours. They were found by an exact SAT
 search inside a family of product colourings with an added translation symmetry. Every certificate is checked by
 brute force and by a proof in Lean~4 in which the kernel evaluates the check.
@@ -23,7 +23,7 @@ brute force and by a proof in Lean~4 in which the kernel evaluates the check.
 The van der Waerden number $W(r,3)$ is the least $N$ such that every colouring of $\{1,\dots,N\}$ with $r$ colours
 contains a monochromatic three-term arithmetic progression. Exact values are known only for $r\le 4$, and lower bounds
 for larger $r$ come from explicit colourings. Rold\'an-Pensado, Raggi and Garibay~\cite{RRG} recently gave the bounds
-$W(13,3)>2389$, $W(14,3)>2461$, $W(15,3)>2776$, $W(16,3)>3237$ and $W(17,3)>3602$, and recorded Heule's conjecture
+$W(13,3)>2389$, $W(14,3)>2461$, $W(15,3)>2776$, $W(16,3)>3237$ and $W(17,3)>3602$ (Mouhib~\cite{Mouhib} had shortly before shown $W(17,3)>3620$), and recorded Heule's conjecture
 $W(r,3)\ge r^3$ as an open problem. Heule's lower bound for $W(12,3)$~\cite{H17,Hcert} comes from a periodic $12$-colouring
 of $\mathbb{Z}_{1164}$.
 
@@ -126,6 +126,7 @@ short) and $r=17$ ($4913$).
 arXiv:2611.41715, 2026.
 \bibitem{H17} M.~J.~H.~Heule, Avoiding triples in arithmetic progression, \emph{J.\ Comb.} 8(3) (2017) 391--422.
 \bibitem{Hcert} M.~J.~H.~Heule, Certificates for van der Waerden numbers, \url{https://github.com/marijnheule/vdWaerden}.
+\bibitem{Mouhib} Y.~Mouhib, More lower bounds for Hales--Jewett and van der Waerden numbers, arXiv:2611.22205, 2026.
 \bibitem{Kim} S.~Kim, Polychromatic blocks and explicit lower bounds for multicolour van der Waerden numbers,
 arXiv:2610.32000, 2026.
 \end{thebibliography}
