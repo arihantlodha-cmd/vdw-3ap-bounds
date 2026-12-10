@@ -1,5 +1,9 @@
 # New lower bounds for van der Waerden numbers W(r,3)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25031144.svg)](https://doi.org/10.5281/zenodo.25031144)
+
+Cite as: A. Lodha, *New lower bounds for the van der Waerden numbers W(r,3), 13 ≤ r ≤ 17*, Zenodo (2026), doi:10.5281/zenodo.25031144.
+
 Explicit colourings proving
 
 | r | previous best | new bound | certificate |

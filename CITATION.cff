@@ -5,6 +5,7 @@ authors:
   - family-names: Lodha
     given-names: Arihant
 type: dataset
+doi: 10.5281/zenodo.25031144
 repository-code: "https://github.com/arihantlodha-cmd/vdw-3ap-bounds"
 keywords: [van der Waerden numbers, Ramsey theory, Lean, SAT]
 license: MIT
