@@ -9,8 +9,8 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give explicit colourings showing $W(13,3) > 2396$, $W(14,3) > 2716$ and $W(15,3) > 4090$, and hence $W(16,3)>4090$ and $W(17,3)>4090$, improving the
-bounds $2389$, $2461$, $2776$, $3237$ and $3602$ of Rold\'an-Pensado, Raggi and Garibay. The bound for $15$ colours exceeds $15^3$, confirming Heule's conjecture $W(r,3)\ge r^3$ for $r=15$. The colourings for $14$ and $15$ colours are
+We give explicit colourings showing $W(13,3) > 2396$, $W(14,3) > 2716$ and $W(15,3) > 4090$, $W(16,3)>4137$ and $W(17,3)>4271$, improving the
+bounds $2389$, $2461$, $2776$, $3237$ and $3602$ of Rold\'an-Pensado, Raggi and Garibay. The bounds for $15$ and $16$ colours exceed $15^3$ and $16^3$, confirming Heule's conjecture $W(r,3)\ge r^3$ for $r=15$ and $r=16$. The colourings for $14$ and $15$ colours are
 periodic and are given by a $14\times 9$ and a $5\times 13$ table of colours. They were found by an exact SAT
 search inside a family of product colourings with an added translation symmetry. Every certificate is checked by
 brute force and by a proof in Lean~4 in which the kernel evaluates the check.
@@ -28,9 +28,9 @@ $W(r,3)\ge r^3$ as an open problem. Heule's lower bound for $W(12,3)$~\cite{H17,
 of $\mathbb{Z}_{1164}$.
 
 \begin{theorem}
-$W(13,3) > 2396$, $W(14,3) > 2716$ and $W(15,3) > 4090$. Consequently $W(16,3)>4090$ and $W(17,3)>4090$.
+$W(13,3) > 2396$, $W(14,3) > 2716$, $W(15,3) > 4090$, $W(16,3) > 4137$ and $W(17,3) > 4271$.
 \end{theorem}
-The consequences follow from $W(r+1,3)\ge W(r,3)$.
+In particular $W(15,3)>15^3=3375$ and $W(16,3)>16^3=4096$.
 
 \section{The periodic construction}
 A colouring $c$ of $\mathbb{Z}_P$ with no monochromatic three-term progression modulo $P$ and, when $P$ is even, with
@@ -92,10 +92,13 @@ Each row is obtained from the previous one by applying $\sigma$. Colour classes 
 This colouring was found while searching with $17$ colours available; the solution uses only $15$.
 An earlier search gave a $15$-colouring of $\{1,\dots,2910\}$ with $m=15$, $p=97$, $s=6$, $t=3$ (included in the data).
 
-\subsection*{$W(13,3)>2396$}
-This colouring is not periodic. It was obtained from a $12$-colour colouring of the above type by adding a
-colour and extending the interval one point at a time at both ends, repairing conflicts after each step with a
-tabu search over single-point colour changes (in the style of Tabucol). It is given as an explicit list in the data.
+\subsection*{$W(13,3)>2396$, $W(16,3)>4137$ and $W(17,3)>4271$}
+These colourings are not periodic. Each starts from a periodic colouring with fewer colours, adds one or two new
+colours, and extends the interval one point at a time at both ends, repairing conflicts after each step with a tabu
+search over single-point colour changes (in the style of Tabucol). For $r=13$ the start is a $12$-colouring of the
+above type with $m=12$; for $r=16$ and $r=17$ it is the $15$-colouring of $\{1,\dots,4090\}$ above, with one or two new
+colours. The new colours are used sparingly, so the extensions mostly keep the periodic structure. The colourings
+are given as explicit lists in the data.
 
 \section{Verification}
 \begin{enumerate}
@@ -106,13 +109,13 @@ from the tables above).
 theorem: if a Boolean checker accepts a list of colour classes (each stored with a bitmask) then a valid colouring
 exists. Each certificate's check is evaluated by the kernel with \texttt{decide +kernel} (no \texttt{native\_decide}).
 \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Each check
-takes between $30$ and $75$ seconds on a laptop. For $N=4090$ the check is split into one kernel evaluation per colour class and one for coverage (\texttt{Vdw/Split.lean}), which keeps memory below $1.5$\,GB.
+takes between $30$ and $75$ seconds on a laptop. For $N\ge 4090$ the check is split into one kernel evaluation per colour class and one for coverage (\texttt{Vdw/Split.lean}), which keeps memory below $1.5$\,GB.
 \end{enumerate}
 
 \section{Remarks}
 The $15$-colour result suggests that a small $m$ with a large prime $p$ is the productive regime, in contrast with
-$m\approx r$ and $p=97$ as in Heule's colouring. Heule's conjecture remains open for $r=14$ ($2744$; our bound is $28$ short),
-$r=16$ ($4096$; our bound is $6$ short) and $r=17$ ($4913$).
+$m\approx r$ and $p=97$ as in Heule's colouring. Heule's conjecture remains open for $r=14$ ($2744$; our bound is $28$
+short) and $r=17$ ($4913$).
 
 \paragraph{Data.} Certificates, Lean files and search code: \url{https://github.com/arihantlodha-cmd/vdw-3ap-bounds}.
 

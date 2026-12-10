@@ -7,10 +7,11 @@ Explicit colourings proving
 | 13 | W(13,3) > 2389 | **W(13,3) > 2396** | `certificates/W_13_3_2396.txt` |
 | 14 | W(14,3) > 2461 | **W(14,3) > 2716** | `certificates/W_14_3_2716.txt` |
 | 15 | W(15,3) > 2776 | **W(15,3) > 4090** | `certificates/W_15_3_4090.txt` |
-| 16 | W(16,3) > 3237 | **W(16,3) > 4090** | (follows from r = 15, since W(r+1,3) ≥ W(r,3)) |
-| 17 | W(17,3) > 3602 | **W(17,3) > 4090** | (same) |
+| 16 | W(16,3) > 3237 | **W(16,3) > 4137** | `certificates/W_16_3_4137.txt` |
+| 17 | W(17,3) > 3602 | **W(17,3) > 4271** | `certificates/W_17_3_4271.txt` |
 
-The r = 15 colouring also exceeds 15³ = 3375, so it confirms Heule's conjecture W(r,3) ≥ r³ for r = 15.
+The r = 15 and r = 16 bounds exceed 15³ = 3375 and 16³ = 4096, so they confirm Heule's conjecture W(r,3) ≥ r³ for r = 15 and r = 16
+(listed as open in arXiv:2611.41715, Open Problem 5).
 
 Previous bounds: Roldán-Pensado, Raggi and Garibay, *Bounds for Sidon–Ramsey and van der Waerden numbers*, arXiv:2611.41715 (2026).
 
@@ -43,7 +44,9 @@ which is what makes the SAT search tractable. Parameters and full tables are in
 - r = 15: m = 5, p = 409, s = 12, t = 1, σ = three 5-cycles (period 2045, so N = 4090)
 - (earlier r = 15 certificate, superseded: m = 15, p = 97, s = 6, t = 3, N = 2910; files kept)
 
-The r = 13 colouring is not periodic; it comes from a 12-colour colouring of the same type extended by local search.
+The r = 13, 16 and 17 colourings are not periodic. They come from a periodic colouring with fewer colours (12 colours for r = 13,
+the 15-colour colouring of 1..4090 for r = 16, 17) plus one or two new colours, extended at both ends by tabu search
+(`search/tabuvdw.c`).
 
 ## Verify
 
@@ -57,6 +60,8 @@ each `Cert_*.lean` evaluates the checker in the kernel with `decide +kernel` (no
     cd lean
     lake build
     lake env lean Vdw/Cert_r15_N4090.lean   # ~60 s, ~1.4 GB RAM (split checker, Vdw/Split.lean)
+    lake env lean Vdw/Cert_r16_N4137.lean   # ~70 s, ~1.4 GB
+    lake env lean Vdw/Cert_r17_N4271.lean   # ~65 s, ~1.4 GB
     lake env lean Vdw/Cert_r14_N2716.lean   # ~30-70 s, ~7 GB RAM (single decide)
 
 Each file ends with `#print axioms`, which reports only `propext`, `Classical.choice`, `Quot.sound`.
