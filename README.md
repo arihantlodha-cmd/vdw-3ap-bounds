@@ -1,33 +1,38 @@
-# New lower bounds for van der Waerden numbers W(r,3)
+# New lower bounds for van der Waerden numbers W(r,3) and Heule's conjecture for r = 15, 16
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25031144.svg)](https://doi.org/10.5281/zenodo.25031144)
 
-Cite as: A. Lodha, *New lower bounds for the van der Waerden numbers W(r,3), 13 ≤ r ≤ 17*, Zenodo (2026), doi:10.5281/zenodo.25031144.
+Cite as: A. Lodha, *Heule's conjecture for 15 and 16 colours and new lower bounds for W(r,3)*, Zenodo (2026), doi:10.5281/zenodo.25031144.
 
 **Paper:** [`paper/vdw_lower_bounds.pdf`](paper/vdw_lower_bounds.pdf) (full version, December 2026; LaTeX source alongside).
 It also proves why symmetric searches of this kind cannot reach 17³ (Lemma 3) and lists, for r ≤ 24, which cases of
 Heule's conjecture are now known (r ≤ 9 and r = 12, 13, 15, 16, 18, 19, 23) and which remain open.
 
+> **Correction (11 December 2026).** W(14,3) > 2716 is *not* a new bound: S. Schubr had already shown W(14,3) > 2717
+> (Zenodo, 3 December 2026, doi:10.5281/zenodo.24791336). Several other bounds posted in the two weeks before this
+> work were also missed in the first version; the comparisons below and the paper have been corrected. The first
+> note, `note/note.pdf`, predates this correction. Thanks to Miguel Raggi for pointing these out.
+
 Explicit colourings proving
 
 | r | previous best | new bound | certificate |
 |---|---|---|---|
-| 13 | W(13,3) > 2389 | **W(13,3) > 2396** | `certificates/W_13_3_2396.txt` |
-| 14 | W(14,3) > 2461 | **W(14,3) > 2716** | `certificates/W_14_3_2716.txt` |
-| 15 | W(15,3) > 2776 | **W(15,3) > 4090** | `certificates/W_15_3_4090.txt` |
-| 16 | W(16,3) > 3237 | **W(16,3) > 4137** | `certificates/W_16_3_4137.txt` |
-| 17 | W(17,3) > 3620 | **W(17,3) > 4271** | `certificates/W_17_3_4271.txt` |
+| 13 | W(13,3) > 2392 (Horton, doi:10.5281/zenodo.24853406) | **W(13,3) > 2396** | `certificates/W_13_3_2396.txt` |
+| 15 | W(15,3) > 2911 (Schubr, doi:10.5281/zenodo.24791336) | **W(15,3) > 4090** | `certificates/W_15_3_4090.txt` |
+| 16 | W(16,3) > 3250 (Schubr) | **W(16,3) > 4137** | `certificates/W_16_3_4137.txt` |
+| 17 | W(17,3) > 3919 (Schubr) | **W(17,3) > 4271** | `certificates/W_17_3_4271.txt` |
 
 The r = 15 and r = 16 bounds exceed 15³ = 3375 and 16³ = 4096, so they confirm Heule's conjecture W(r,3) ≥ r³ for r = 15 and r = 16
-(listed as open in arXiv:2611.41715, Open Problem 5).
+(listed as open in arXiv:2611.41715, Open Problem 5). Later on the same day, R. Ding independently posted W(15,3) > 4091,
+W(16,3) > 4113 and W(17,3) > 4222 (doi:10.5281/zenodo.25033719).
 
-Previous bounds: Roldán-Pensado, Raggi and Garibay, *Bounds for Sidon–Ramsey and van der Waerden numbers*, arXiv:2611.41715 (2026),
-except W(17,3) > 3620, due to Y. Mouhib, *More lower bounds for Hales–Jewett and van der Waerden numbers*, arXiv:2611.22205 (2026).
+The repository also contains a 14-colouring of {1,…,2716} (`certificates/W_14_3_2716.txt`), found by the same search;
+it is one point short of Schubr's W(14,3) > 2717 and is kept for reference.
 
 W(r,3) is the least N such that every r-colouring of {1,…,N} has a monochromatic 3-term arithmetic progression.
 A certificate for W(r,3) > N is an r-colouring of {1,…,N} with none.
 
-## The construction (r = 14, 15)
+## The construction (r = 15, and the 14-colouring of [2716])
 
 The r = 15 colouring is a 5 × 13 table. With p = 409 and primitive root g = 21, let χ(0) = 0 and
 χ(y) = 1 + (log_21 y mod 12) for y ≠ 0, and colour c(x) = π[x mod 5][χ(x mod 409)] for x = 1 … 4090, where

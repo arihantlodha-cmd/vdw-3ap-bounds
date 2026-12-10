@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these results, please cite them as below."
-title: "New lower bounds for the van der Waerden numbers W(r,3), 13 ≤ r ≤ 17"
+title: "Heule's conjecture for 15 and 16 colours and new lower bounds for W(r,3)"
 authors:
   - family-names: Lodha
     given-names: Arihant

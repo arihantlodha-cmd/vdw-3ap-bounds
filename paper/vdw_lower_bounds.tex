@@ -7,8 +7,9 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
 
-\title{New lower bounds for the van der Waerden numbers $W(r,3)$ with $13\le r\le 17$}
+\title{Heule's conjecture for $15$ and $16$ colours\\ and new lower bounds for $W(r,3)$}
 \author{Arihant Lodha\\ \small Tokyo, Japan}
 \date{December 2026}
 
@@ -17,16 +18,16 @@
 
 \begin{abstract}
 The van der Waerden number $W(r,3)$ is the least $N$ such that every $r$-colouring of $\{1,\dots,N\}$ contains a
-monochromatic three-term arithmetic progression. We show that $W(13,3)>2396$, $W(14,3)>2716$, $W(15,3)>4090$,
-$W(16,3)>4137$ and $W(17,3)>4271$, improving the previous lower bounds $2389$, $2461$, $2776$, $3237$ and $3620$.
+monochromatic three-term arithmetic progression. We show that $W(13,3)>2396$, $W(15,3)>4090$, $W(16,3)>4137$ and
+$W(17,3)>4271$, improving the previous lower bounds $2392$, $2911$, $3250$ and $3919$.
 In particular $W(15,3)>15^3$ and $W(16,3)>16^3$, so Heule's conjecture $W(r,3)\ge r^3$ holds for $r=15$ and $r=16$.
 Combined with Kim's product construction, the bounds also give the case $r=23$, and we list the cases $r\le24$ of the
 conjecture that remain open.
 The $15$-colouring is periodic with period $2045=5\cdot 409$ and is described by a $5\times 13$ table: the colour of
 $x$ depends only on $x \bmod 5$ and on the coset of $x \bmod 409$ modulo the subgroup of index $12$ in
-$\mathbb{Z}_{409}^{*}$. The periodic colourings were found by a SAT search over product colourings whose palette tables
-are invariant under a translation combined with a permutation of the colours; the others were obtained by extending
-periodic colourings with new colours by local search. All certificates are verified by exhaustive checking and by
+$\mathbb{Z}_{409}^{*}$. It was found by a SAT search over product colourings whose palette tables are invariant under a
+translation combined with a permutation of the colours; the other three colourings were obtained by extending periodic
+colourings with new colours by local search. All certificates are verified by exhaustive checking and by
 formal proofs in the Lean~4 theorem prover.
 \end{abstract}
 
@@ -45,17 +46,29 @@ progression shows $W(r,k)>N$.
 Heule~\cite{H17} constructed colourings for several numbers of colours and $k=3$, among them a periodic
 $12$-colouring of $\mathbb{Z}_{1164}$, and conjectured that $W(r,3)\ge r^3$ for all $r\ge2$
 \cite[Conjecture~3]{H17}. Kim~\cite{Kim} introduced product constructions from polychromatic blocks.
-Rold\'an-Pensado, Raggi and Garibay~\cite{RRG} recently gave the first published colourings for $13\le r\le17$,
-proving $W(13,3)>2389$, $W(14,3)>2461$, $W(15,3)>2776$, $W(16,3)>3237$ and $W(17,3)>3602$; shortly before, Mouhib~\cite{Mouhib} had shown $W(17,3)>3620$ by extending and repairing one of Heule's cyclic colourings. Rold\'an-Pensado, Raggi and Garibay observed that their
+Rold\'an-Pensado, Raggi and Garibay~\cite{RRG} gave colourings for $13\le r\le17$, proving $W(13,3)>2389$,
+$W(14,3)>2461$, $W(15,3)>2776$, $W(16,3)>3237$ and $W(17,3)>3602$; Mouhib~\cite{Mouhib} had shown $W(17,3)>3620$ by
+extending and repairing one of Heule's cyclic colourings. Rold\'an-Pensado, Raggi and Garibay observed that their
 colourings exceed $r^3$ for $r=13$ but not for $14\le r\le 17$, and asked whether colourings of $[r^3]$ exist for
 these $r$ \cite[Open Problem~5]{RRG}.
 
+Several further bounds have been posted recently, each with certificates. Horton~\cite{Horton} proved
+$W(8,3)>533$, $W(11,3)>1207$, $W(13,3)>2392$, $W(14,3)>2539$ and $W(17,3)>3654$. Schubr~\cite{Schubr} proved
+$W(14,3)>2717$, with a colouring of the same coset type as the one in Section~\ref{sec:results}, and later
+$W(15,3)>2911$, $W(16,3)>3250$ and $W(17,3)>3919$; he also showed~\cite{SchubrBarrier} that $2717$ is the longest
+colouring that is constant on the cells of that family. Amaru~\cite{Amaru} proved $W(7,3)>345$, $W(8,3)>534$ and
+$W(10,3)>940$, after Baur's $W(10,3)>938$~\cite{Baur}, and the tables of~\cite{IRSI} record $W(11,3)>1292$. On the day
+our certificates were first posted, Ding~\cite{Ding} independently posted $W(11,3)>1217$, $W(14,3)>2717$,
+$W(15,3)>4091$, $W(16,3)>4113$ and $W(17,3)>4222$; his bound for $15$ colours exceeds ours by one.
+
 \begin{theorem}\label{thm:main}
-$W(13,3)>2396$, $W(14,3)>2716$, $W(15,3)>4090$, $W(16,3)>4137$ and $W(17,3)>4271$.
+$W(13,3)>2396$, $W(15,3)>4090$, $W(16,3)>4137$ and $W(17,3)>4271$.
 \end{theorem}
 
 Since $15^3=3375$ and $16^3=4096$, Theorem~\ref{thm:main} answers Open Problem~5 of~\cite{RRG} affirmatively for
-$r=15$ and $r=16$. The cases $r=14$ (where $14^3=2744$) and $r=17$ ($17^3=4913$) remain open.
+$r=15$ and $r=16$ (Ding's bounds~\cite{Ding} also exceed $15^3$ and $16^3$). The cases $r=14$ (where $14^3=2744$) and
+$r=17$ ($17^3=4913$) remain open. Our search also produced a $14$-colouring of $[2716]$, one point short of the bound
+of~\cite{Schubr}; we include it in Section~\ref{sec:results} because the symmetric search finds it in seconds.
 
 The colourings are given in Section~\ref{sec:results} and in full in the accompanying data~\cite{data}.
 Section~\ref{sec:construction} describes the family of periodic colourings we search, Section~\ref{sec:search} the
@@ -157,7 +170,9 @@ Each row is obtained from the previous one by applying $\sigma$, and only the fi
 $[4090]$ have $272$ or $274$ elements. By Lemma~\ref{lem:periodic}, $W(15,3)>4090$. This colouring was found by a search
 in which $17$ colours were allowed; the solution uses $15$.
 
-\subsection*{$W(14,3)>2716$}
+\subsection*{A $14$-colouring of $[2716]$}
+This colouring does not improve the known bound: Schubr~\cite{Schubr} found a $14$-colouring of $[2717]$ of the same
+type a week earlier, and $2717$ is the longest colouring constant on the cells of this family~\cite{SchubrBarrier}.
 Take $p=97$, $g=5$, $m=14$, $s=8$, $t=2$ and $\sigma$ a product of two $7$-cycles, so $P=1358$:
 \begin{center}\small
 \begin{tabular}{c|ccccccccc}
@@ -254,40 +269,41 @@ of $A_1,\dots,A_r$. Hence
 W(r,3)-1\ \ge\ 3\bigl(W(\lfloor 2r/3\rfloor,3)-1\bigr).
 \end{equation}
 
-Table~\ref{tab:heule} lists, for $r\le24$, the best lower bounds known to us. For $r\le17$ they are the published bounds
-and those of this paper. For $18\le r\le24$ they come from~\eqref{eq:triple}; monotonicity in $r$ and the sum
+Table~\ref{tab:heule} lists, for $r\le24$, the best lower bounds known to us. For $r\le17$ they are the bounds in the
+literature cited above and those of this paper. For $18\le r\le24$ they come from~\eqref{eq:triple}; monotonicity in $r$ and the sum
 $W(r+r',3)-1\ge(W(r,3)-1)+(W(r',3)-1)$ give nothing better in this range.
 
 \begin{table}[h]
 \centering\small
 \begin{tabular}{rrlc@{\qquad}rrlc}
 $r$ & $W(r,3)>$ & source & $\ge r^3$? & $r$ & $W(r,3)>$ & source & $\ge r^3$?\\\hline
-$2$ & $8$ & exact & yes & $14$ & $2716$ & this paper & open\\
-$3$ & $26$ & \cite{Chvatal} & yes & $15$ & $4090$ & this paper & yes\\
+$2$ & $8$ & exact & yes & $14$ & $2717$ & \cite{Schubr,Ding} & open\\
+$3$ & $26$ & \cite{Chvatal} & yes & $15$ & $4091$ & \cite{Ding} & yes\\
 $4$ & $75$ & \cite{BO} & yes & $16$ & $4137$ & this paper & yes\\
 $5$ & $170$ & \cite{H17} & yes & $17$ & $4271$ & this paper & open\\
 $6$ & $225$ & \cite{BCT} & yes & $18$ & $6987$ & \eqref{eq:triple}, $r'=12$ & yes\\
-$7$ & $343$ & \cite{Komkov} & yes & $19$ & $6987$ & \eqref{eq:triple}, $r'=12$ & yes\\
-$8$ & $522$ & \cite{Mouhib} & yes & $20$ & $7188$ & \eqref{eq:triple}, $r'=13$ & open\\
-$9$ & $763$ & \cite{H17} & yes & $21$ & $8148$ & \eqref{eq:triple}, $r'=14$ & open\\
-$10$ & $892$ & \cite{Komkov} & open & $22$ & $8148$ & \eqref{eq:triple}, $r'=14$ & open\\
-$11$ & $1193$ & \cite{Mouhib} & open & $23$ & $12270$ & \eqref{eq:triple}, $r'=15$ & yes\\
+$7$ & $345$ & \cite{Amaru} & yes & $19$ & $6987$ & \eqref{eq:triple}, $r'=12$ & yes\\
+$8$ & $534$ & \cite{Amaru} & yes & $20$ & $7188$ & \eqref{eq:triple}, $r'=13$ & open\\
+$9$ & $763$ & \cite{H17} & yes & $21$ & $8151$ & \eqref{eq:triple}, $r'=14$ & open\\
+$10$ & $940$ & \cite{Amaru} & open & $22$ & $8151$ & \eqref{eq:triple}, $r'=14$ & open\\
+$11$ & $1292$ & \cite{IRSI} & open & $23$ & $12273$ & \eqref{eq:triple}, $r'=15$ & yes\\
 $12$ & $2329$ & \cite{H17} & yes & $24$ & $12411$ & \eqref{eq:triple}, $r'=16$ & open\\
 $13$ & $2396$ & this paper & yes & & & &\\
 \end{tabular}
 \caption{Best lower bounds known to us for $W(r,3)$, $r\le24$, and whether they reach $r^3$. In the rows for
-$r\ge18$, $r'=\lfloor2r/3\rfloor$ and the bound is $3$ times the bound for $r'$ colours.}\label{tab:heule}
+$r\ge18$, $r'=\lfloor2r/3\rfloor$ and the bound is $3$ times the bound for $r'$ colours. For $r=15$ our bound is
+$4090$.}\label{tab:heule}
 \end{table}
 
 \begin{corollary}\label{cor:heule}
 Heule's conjecture $W(r,3)\ge r^3$ holds for $2\le r\le9$ and for $r=12$, $13$, $15$, $16$, $18$, $19$ and~$23$.
 \end{corollary}
 
-The cases $r=15,16$ are Theorem~\ref{thm:main}, and $r=23$ follows from~\eqref{eq:triple} and $W(15,3)>4090$:
-$3\cdot4090=12270\ge23^3-1$. The cases $r=18,19$ follow from~\eqref{eq:triple} and Heule's $W(12,3)>2329$, and applying
+The cases $r=15,16$ follow from Theorem~\ref{thm:main}, and $r=23$ follows from~\eqref{eq:triple} and
+$W(15,3)>4090$: $3\cdot4090=12270\ge23^3-1$. The cases $r=18,19$ follow from~\eqref{eq:triple} and Heule's $W(12,3)>2329$, and applying
 \eqref{eq:triple} twice also gives $r=27$ ($9\cdot2329=20961\ge27^3-1$). With the bounds known to us, the conjecture is
-open for $r\in\{10,11,14,17,20,21,22,24\}$. The cases $r=10$ and $r=11$ ask for valid colourings of $[1000]$ with
-$10$ colours and of $[1331]$ with $11$ colours, against the current $892$ and $1193$.
+open for $r\in\{10,11,14,17,20,21,22,24\}$. The cases $r=10$, $11$ and $14$ ask for valid colourings of $[999]$,
+$[1330]$ and $[2743]$, against the current $940$, $1292$ and $2717$.
 
 \section{Remarks}
 
@@ -295,6 +311,7 @@ The most striking feature of the results is that the best colouring has a small 
 $p=409$, whereas Heule's colouring has $m=12\approx r$ and $p=97$. Our earlier searches with $m\approx r$ found only
 $W(15,3)>2910$ (with $m=15$, $p=97$). It would be interesting to understand why the regime of small $m$ is so much
 better, and whether similar colourings exist for $r=14$ with period at least $1372$, which would give $W(14,3)>14^3$.
+By~\cite{SchubrBarrier} such a colouring cannot be constant on the cells of the family with $m=14$, $p=97$, $s=8$.
 For $r=17$, Lemma~\ref{lem:orbits} explains why our symmetric searches stop short of $17^3$: since $17$ is prime, a
 colouring that uses all $17$ colours cannot have a symmetry \eqref{eq:symmetry} unless $17$ divides the order $o$.
 The cases $r=14$ and $r=17$ of Heule's conjecture, and the other cases marked open in Table~\ref{tab:heule}, remain open.
@@ -303,6 +320,20 @@ The cases $r=14$ and $r=17$ of Heule's conjecture, and the other cases marked op
 AI coding tool. All results were checked by the author as described in Section~\ref{sec:verification}.
 
 \begin{thebibliography}{99}
+\bibitem{Amaru} L.~Amaru, New lower bounds for van der Waerden, Schur and weak Schur numbers, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.24538011}{doi:10.5281/zenodo.24538011}.
+\bibitem{Baur} J.~Baur, An explicit ten-color certificate for the van der Waerden lower bound $W(10,3)>938$, Zenodo,
+2026, \href{https://doi.org/10.5281/zenodo.23853961}{doi:10.5281/zenodo.23853961}.
+\bibitem{Ding} R.~Ding, Improved bounds for van der Waerden numbers $W(r,3)$, the chromatic number of $\mathbb{R}^{10}$
+and Game of Sloanes packings: certificates and checkers, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.25033719}{doi:10.5281/zenodo.25033719}.
+\bibitem{Horton} J.~B.~Horton, New lower bounds for five van der Waerden numbers $W(r,3)$ via paired twin-move local
+search, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.24853406}{doi:10.5281/zenodo.24853406}.
+\bibitem{IRSI} IRSI, Tables of lower bounds, \url{https://irsi.ai/tables.html}, accessed 10 December 2026.
+\bibitem{Schubr} S.~Schubr, New lower bounds for the van der Waerden numbers $W(r,3)$ for $r=14,15,16,17$, Zenodo,
+2026, \href{https://doi.org/10.5281/zenodo.24791336}{doi:10.5281/zenodo.24791336}.
+\bibitem{SchubrBarrier} S.~Schubr, A sharp length barrier for coset colourings with fourteen colours, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.25038093}{doi:10.5281/zenodo.25038093}.
 \bibitem{BO} M.~D.~Beeler and P.~E.~O'Neil, Some new van der Waerden numbers, \emph{Discrete Math.} 28 (1979) 135--146.
 \bibitem{BCT} T.~Blankenship, J.~Cummings and V.~Taranchuk, A new lower bound for van der Waerden numbers,
 \emph{European J.\ Combin.} 69 (2018) 163--168.
@@ -317,7 +348,6 @@ arXiv:2610.32000, 2026.
 \bibitem{Mouhib} Y.~Mouhib, More lower bounds for Hales--Jewett and van der Waerden numbers, arXiv:2611.22205, 2026.
 \bibitem{data} A.~Lodha, New lower bounds for the van der Waerden numbers $W(r,3)$, $13\le r\le 17$ (certificates,
 Lean proofs and code), Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25031144}{doi:10.5281/zenodo.25031144}.
-\bibitem{Komkov} A.~V.~Komkov, New lower bounds for van der Waerden numbers, arXiv:1701.05603v5, 2020.
 \bibitem{lean} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in \emph{CADE-28},
 LNCS 12699 (2021) 625--635.
 \bibitem{Rabung} J.~R.~Rabung, Some progression-free partitions constructed using Folkman's method,
