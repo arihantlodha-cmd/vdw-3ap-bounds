@@ -6,7 +6,11 @@ Explicit colourings proving
 |---|---|---|---|
 | 13 | W(13,3) > 2389 | **W(13,3) > 2396** | `certificates/W_13_3_2396.txt` |
 | 14 | W(14,3) > 2461 | **W(14,3) > 2716** | `certificates/W_14_3_2716.txt` |
-| 15 | W(15,3) > 2776 | **W(15,3) > 2910** | `certificates/W_15_3_2910.txt` |
+| 15 | W(15,3) > 2776 | **W(15,3) > 4090** | `certificates/W_15_3_4090.txt` |
+| 16 | W(16,3) > 3237 | **W(16,3) > 4090** | (follows from r = 15, since W(r+1,3) ≥ W(r,3)) |
+| 17 | W(17,3) > 3602 | **W(17,3) > 4090** | (same) |
+
+The r = 15 colouring also exceeds 15³ = 3375, so it confirms Heule's conjecture W(r,3) ≥ r³ for r = 15.
 
 Previous bounds: Roldán-Pensado, Raggi and Garibay, *Bounds for Sidon–Ramsey and van der Waerden numbers*, arXiv:2611.41715 (2026).
 
@@ -15,17 +19,29 @@ A certificate for W(r,3) > N is an r-colouring of {1,…,N} with none.
 
 ## The construction (r = 14, 15)
 
-With p = 97, primitive root g = 5 and s dividing 96, let χ(0) = 0 and χ(y) = 1 + (log_g y mod s).
+The r = 15 colouring is a 5 × 13 table. With p = 409 and primitive root g = 21, let χ(0) = 0 and
+χ(y) = 1 + (log_21 y mod 12) for y ≠ 0, and colour c(x) = π[x mod 5][χ(x mod 409)] for x = 1 … 4090, where
+
+    π = [[14, 0, 5, 12, 2, 6, 10, 1, 8, 11, 4, 7, 13],
+         [10, 1, 6, 13, 3, 7, 11, 2, 9, 12, 0, 8, 14],
+         [11, 2, 7, 14, 4, 8, 12, 3, 5, 13, 1, 9, 10],
+         [12, 3, 8, 10, 0, 9, 13, 4, 6, 14, 2, 5, 11],
+         [13, 4, 9, 11, 1, 5, 14, 0, 7, 10, 3, 6, 12]]
+
+Each row is the previous one with σ applied, σ = (0 1 2 3 4)(5 6 7 8 9)(10 11 12 13 14).
+
+More generally, with p prime, a primitive root g and s dividing p − 1, let χ(0) = 0 and χ(y) = 1 + (log_g y mod s).
 For a table π with m rows and s + 1 columns, colour
 
-    c(x) = π[x mod m][χ(x mod 97)],   x = 1 … 2·97·m.
+    c(x) = π[x mod m][χ(x mod p)],   x = 1 … 2·p·m.
 
 The tables satisfy π[a + t][j] = σ(π[a][j]) for a colour permutation σ made of disjoint cycles,
 which is what makes the SAT search tractable. Parameters and full tables are in
 `certificates/W_*_construction.json`; the write-up is `note/note.pdf`.
 
-- r = 14: m = 14, s = 8, t = 2, σ = two 7-cycles (period 1358, so N = 2716)
-- r = 15: m = 15, s = 6, t = 3, σ = three 5-cycles (period 1455, so N = 2910)
+- r = 14: m = 14, p = 97, g = 5, s = 8, t = 2, σ = two 7-cycles (period 1358, so N = 2716)
+- r = 15: m = 5, p = 409, s = 12, t = 1, σ = three 5-cycles (period 2045, so N = 4090)
+- (earlier r = 15 certificate, superseded: m = 15, p = 97, s = 6, t = 3, N = 2910; files kept)
 
 The r = 13 colouring is not periodic; it comes from a 12-colour colouring of the same type extended by local search.
 
@@ -40,7 +56,8 @@ each `Cert_*.lean` evaluates the checker in the kernel with `decide +kernel` (no
 
     cd lean
     lake build
-    lake env lean Vdw/Cert_r14_N2716.lean   # ~30-70 s, ~7 GB RAM
+    lake env lean Vdw/Cert_r15_N4090.lean   # ~60 s, ~1.4 GB RAM (split checker, Vdw/Split.lean)
+    lake env lean Vdw/Cert_r14_N2716.lean   # ~30-70 s, ~7 GB RAM (single decide)
 
 Each file ends with `#print axioms`, which reports only `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -50,7 +67,7 @@ Each file ends with `#print axioms`, which reports only `propext`, `Classical.ch
 - `certificates/W_r_3_N.txt`: the same colourings as space-separated integers
 - `search/kimsym.py`, `search/kimsym_sweep.py`: the symmetric product SAT search (`python3 search/kimsym.py 14 14 97 12 8 2`); needs `python-sat`
 - `search/kim.py`: the unrestricted product search; `search/tabuvdw.c`: interval extension by tabu search (used for r = 13)
-- `search/emit_lean.py`: turns a certificate into a Lean file
+- `search/emit_lean.py`, `search/emit_lean_split.py`: turn a certificate into a Lean file (single / per-class checks)
 
 ## License
 

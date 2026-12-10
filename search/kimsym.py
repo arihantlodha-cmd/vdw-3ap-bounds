@@ -10,12 +10,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kim import chi_solutions, patterns
 from drive import valid
 
-def run(r, m, p, h, s, t, budget, nchi):
+def run(r, m, p, h, s, t, budget, nchi, cyc=None):
     g = gcd(m, t); o = m // g
-    # sigma = floor(r/o) disjoint o-cycles + (r mod o) fixed colours
-    sig = list(range(r))
-    for c in range((r // o) * o):
-        blk, pos = divmod(c, o); sig[c] = blk * o + (pos + 1) % o
+    # sigma: disjoint cycles of the given lengths (each dividing o), rest fixed.
+    # default: floor(r/o) o-cycles + (r mod o) fixed colours
+    if cyc is None: cyc = [o] * (r // o)
+    assert all(o % L == 0 for L in cyc) and sum(cyc) <= r, (cyc, o, r)
+    sig = list(range(r)); base = 0
+    for L in cyc:
+        for i in range(L): sig[base + i] = base + (i + 1) % L
+        base += L
     def sigpow(c, e):
         for _ in range(e % o): c = sig[c]
         return c
@@ -75,7 +79,8 @@ if __name__ == "__main__":
     r, m, p, h, s, t = map(int, sys.argv[1:7])
     budget = int(sys.argv[7]) if len(sys.argv) > 7 else 2000000
     nchi = int(sys.argv[8]) if len(sys.argv) > 8 else 1
-    st, line = run(r, m, p, h, s, t, budget, nchi)
+    cyc = [int(v) for v in sys.argv[9].split(',')] if len(sys.argv) > 9 else None
+    st, line = run(r, m, p, h, s, t, budget, nchi, cyc)
     print(f"r={r} m={m} p={p} h={h} s={s} t={t}: {st}", flush=True)
     if line:
         P = m * p
