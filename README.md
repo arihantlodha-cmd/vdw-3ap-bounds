@@ -4,6 +4,10 @@
 
 Cite as: A. Lodha, *New lower bounds for the van der Waerden numbers W(r,3), 13 ≤ r ≤ 17*, Zenodo (2026), doi:10.5281/zenodo.25031144.
 
+**Paper:** [`paper/vdw_lower_bounds.pdf`](paper/vdw_lower_bounds.pdf) (full version, December 2026; LaTeX source alongside).
+It also proves why symmetric searches of this kind cannot reach 17³ (Lemma 3) and lists, for r ≤ 24, which cases of
+Heule's conjecture are now known (r ≤ 9 and r = 12, 13, 15, 16, 18, 19, 23) and which remain open.
+
 Explicit colourings proving
 
 | r | previous best | new bound | certificate |
@@ -43,7 +47,7 @@ For a table π with m rows and s + 1 columns, colour
 
 The tables satisfy π[a + t][j] = σ(π[a][j]) for a colour permutation σ made of disjoint cycles,
 which is what makes the SAT search tractable. Parameters and full tables are in
-`certificates/W_*_construction.json`; the write-up is `note/note.pdf`.
+`certificates/W_*_construction.json`; the full paper is `paper/vdw_lower_bounds.pdf` (the shorter first note is `note/note.pdf`).
 
 - r = 14: m = 14, p = 97, g = 5, s = 8, t = 2, σ = two 7-cycles (period 1358, so N = 2716)
 - r = 15: m = 5, p = 409, s = 12, t = 1, σ = three 5-cycles (period 2045, so N = 4090)

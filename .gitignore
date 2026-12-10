@@ -4,3 +4,5 @@ lean/.lake/
 note/*.aux
 note/*.log
 submission/
+paper/*.aux
+paper/*.log
