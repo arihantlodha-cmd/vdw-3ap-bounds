@@ -17,6 +17,7 @@ Explicit colourings proving
 
 | r | previous best | new bound | certificate |
 |---|---|---|---|
+| 11 | W(11,3) > 1292 (IRSI, September 2026) | **W(11,3) > 1298** | `certificates/W_11_3_1298.txt` |
 | 13 | W(13,3) > 2392 (Horton, doi:10.5281/zenodo.24853406) | **W(13,3) > 2396** | `certificates/W_13_3_2396.txt` |
 | 15 | W(15,3) > 2911 (Schubr, doi:10.5281/zenodo.24791336) | **W(15,3) > 4090** | `certificates/W_15_3_4090.txt` |
 | 16 | W(16,3) > 3250 (Schubr) | **W(16,3) > 4137** | `certificates/W_16_3_4137.txt` |
@@ -28,6 +29,15 @@ W(16,3) > 4113 and W(17,3) > 4222 (doi:10.5281/zenodo.25033719).
 
 The repository also contains a 14-colouring of {1,…,2716} (`certificates/W_14_3_2716.txt`), found by the same search;
 it is one point short of Schubr's W(14,3) > 2717 and is kept for reference.
+
+**Update (11 December 2026): W(11,3) > 1298.** The 11-colouring of {1,…,1298} improves the previous bound
+W(11,3) > 1292 (IRSI, September 2026). It comes from a new partially symmetric construction: an 11-colouring of
+Z_633 in which 3 colours are cycled by the translation x ↦ x + 211 on an invariant region and the other 8 colours are
+free, all invariant under x ↦ 367x (order 10). It has no monochromatic 3-term AP mod 633, so its periodic extension
+colours {1,…,1266}; tabu local search then extends it at both ends to 1298 points. The base colouring and its
+parameters are in `certificates/W_11_3_1266_partial_base.json`, and `lean/Vdw/Cert_r11_N1298.lean` checks the
+1298-colouring in Lean 4 by kernel evaluation (`decide +kernel`, axioms propext, Classical.choice, Quot.sound only).
+Heule's conjecture for r = 11 (W(11,3) ≥ 1331) remains open.
 
 W(r,3) is the least N such that every r-colouring of {1,…,N} has a monochromatic 3-term arithmetic progression.
 A certificate for W(r,3) > N is an r-colouring of {1,…,N} with none.
