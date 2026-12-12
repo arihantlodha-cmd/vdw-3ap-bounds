@@ -18,16 +18,17 @@
 
 \begin{abstract}
 The van der Waerden number $W(r,3)$ is the least $N$ such that every $r$-colouring of $\{1,\dots,N\}$ contains a
-monochromatic three-term arithmetic progression. We show that $W(13,3)>2396$, $W(15,3)>4090$, $W(16,3)>4137$ and
-$W(17,3)>4271$, improving the previous lower bounds $2392$, $2911$, $3250$ and $3919$.
+monochromatic three-term arithmetic progression. We show that $W(11,3)>1298$, $W(13,3)>2396$, $W(15,3)>4090$,
+$W(16,3)>4137$ and $W(17,3)>4271$, improving the previous lower bounds $1292$, $2392$, $2911$, $3250$ and $3919$.
 In particular $W(15,3)>15^3$ and $W(16,3)>16^3$, so Heule's conjecture $W(r,3)\ge r^3$ holds for $r=15$ and $r=16$.
 Combined with Kim's product construction, the bounds also give the case $r=23$, and we list the cases $r\le24$ of the
 conjecture that remain open.
 The $15$-colouring is periodic with period $2045=5\cdot 409$ and is described by a $5\times 13$ table: the colour of
 $x$ depends only on $x \bmod 5$ and on the coset of $x \bmod 409$ modulo the subgroup of index $12$ in
 $\mathbb{Z}_{409}^{*}$. It was found by a SAT search over product colourings whose palette tables are invariant under a
-translation combined with a permutation of the colours; the other three colourings were obtained by extending periodic
-colourings with new colours by local search. All certificates are verified by exhaustive checking and by
+translation combined with a permutation of the colours; the $13$-, $16$- and $17$-colourings were obtained by extending
+periodic colourings with new colours by local search, and the $11$-colouring by extending a partially symmetric colouring
+of $\mathbb{Z}_{633}$. All certificates are verified by exhaustive checking and by
 formal proofs in the Lean~4 theorem prover.
 \end{abstract}
 
@@ -62,7 +63,7 @@ our certificates were first posted, Ding~\cite{Ding} independently posted $W(11,
 $W(15,3)>4091$, $W(16,3)>4113$ and $W(17,3)>4222$; his bound for $15$ colours exceeds ours by one.
 
 \begin{theorem}\label{thm:main}
-$W(13,3)>2396$, $W(15,3)>4090$, $W(16,3)>4137$ and $W(17,3)>4271$.
+$W(11,3)>1298$, $W(13,3)>2396$, $W(15,3)>4090$, $W(16,3)>4137$ and $W(17,3)>4271$.
 \end{theorem}
 
 Since $15^3=3375$ and $16^3=4096$, Theorem~\ref{thm:main} answers Open Problem~5 of~\cite{RRG} affirmatively for
@@ -195,6 +196,16 @@ $13$ & 12 & 4 & 9 & 6 & 8 & 3 & 13 & 0 & 11 \\
 \end{center}
 Each of the $14$ colour classes of $[2716]$ has exactly $194$ elements.
 
+\subsection*{$W(11,3)>1298$}
+Here $P=633=3\cdot211$. We searched for $11$-colourings of $\mathbb{Z}_{633}$ that are invariant under the
+multiplication $x\mapsto 367x$, which has order $10$ modulo $633$, and in which three of the colours are permuted
+cyclically by the translation $x\mapsto x+211$ on a region $U$ invariant under that translation, while the other eight
+colours are used on the complement of $U$ without any translation symmetry. A SAT search found such a colouring with no
+monochromatic progression modulo $633$, so by Lemma~\ref{lem:periodic} its periodic extension is a valid
+$11$-colouring of $[1266]$. Tabu search as described below then extends it, adding points at both ends, to a valid
+$11$-colouring of $[1298]$, which improves the bound $W(11,3)>1292$ recorded in~\cite{IRSI}. The base colouring and the
+final colouring are in~\cite{data}.
+
 \subsection*{$W(13,3)>2396$, $W(16,3)>4137$ and $W(17,3)>4271$}
 These colourings are not periodic. Each is obtained from a periodic colouring with fewer colours by adding one or two
 new colours and extending the interval one point at a time, alternately at the two ends. After each extension, conflicts
@@ -286,7 +297,7 @@ $7$ & $345$ & \cite{Amaru} & yes & $19$ & $6987$ & \eqref{eq:triple}, $r'=12$ & 
 $8$ & $534$ & \cite{Amaru} & yes & $20$ & $7188$ & \eqref{eq:triple}, $r'=13$ & open\\
 $9$ & $763$ & \cite{H17} & yes & $21$ & $8151$ & \eqref{eq:triple}, $r'=14$ & open\\
 $10$ & $940$ & \cite{Amaru} & open & $22$ & $8151$ & \eqref{eq:triple}, $r'=14$ & open\\
-$11$ & $1292$ & \cite{IRSI} & open & $23$ & $12273$ & \eqref{eq:triple}, $r'=15$ & yes\\
+$11$ & $1298$ & this paper & open & $23$ & $12273$ & \eqref{eq:triple}, $r'=15$ & yes\\
 $12$ & $2329$ & \cite{H17} & yes & $24$ & $12411$ & \eqref{eq:triple}, $r'=16$ & open\\
 $13$ & $2396$ & this paper & yes & & & &\\
 \end{tabular}
@@ -303,7 +314,7 @@ The cases $r=15,16$ follow from Theorem~\ref{thm:main}, and $r=23$ follows from~
 $W(15,3)>4090$: $3\cdot4090=12270\ge23^3-1$. The cases $r=18,19$ follow from~\eqref{eq:triple} and Heule's $W(12,3)>2329$, and applying
 \eqref{eq:triple} twice also gives $r=27$ ($9\cdot2329=20961\ge27^3-1$). With the bounds known to us, the conjecture is
 open for $r\in\{10,11,14,17,20,21,22,24\}$. The cases $r=10$, $11$ and $14$ ask for valid colourings of $[999]$,
-$[1330]$ and $[2743]$, against the current $940$, $1292$ and $2717$.
+$[1330]$ and $[2743]$, against the current $940$, $1298$ and $2717$.
 
 \section{Remarks}
 
